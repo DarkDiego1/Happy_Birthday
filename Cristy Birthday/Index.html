@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños Cristy 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400;1,700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:   #e11d48;
+      --pink:   #f472b6;
+      --peach:  #fda4af;
+      --cream:  #fff8f2;
+      --soft:   #fce7f3;
+      --yellow: #fef08a;
+      --green:  #bbf7d0;
+      --lavender: #e9d5ff;
+      --dark:   #3b0a22;
+      --text:   #7c2d4a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Dancing Script', cursive;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='22'%3E🌸%3C/text%3E%3C/svg%3E") 12 12, auto;
+    }
+
+    /* =====================
+       CONFETTI
+    ===================== */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* =====================
+       FALLING PETALS
+    ===================== */
+    .petal {
+      position: fixed; pointer-events: none; z-index: 2;
+      animation: fall linear infinite; opacity: 0; top: -50px;
+    }
+    @keyframes fall {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+      8%   { opacity: 1; }
+      92%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(105vh) rotate(720deg) translateX(70px); }
+    }
+
+    /* =====================
+       BUNTING STRIP
+    ===================== */
+    .bunting {
+      position: relative; z-index: 3;
+      display: flex; justify-content: center; align-items: flex-start;
+      background: var(--rose); padding: 0 0 4px;
+      overflow: hidden; height: 52px;
+    }
+    .bunting-flag {
+      width: 34px; height: 44px; margin: 0 2px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      animation: sway 2.5s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+    .bunting-flag:nth-child(even) { animation-delay: 0.3s; }
+    @keyframes sway { from{transform:rotate(-8deg)} to{transform:rotate(8deg)} }
+
+    /* =====================
+       HERO
+    ===================== */
+    .hero {
+      position: relative; z-index: 2; overflow: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 4rem 2rem 6rem;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 30%, #fce7f3 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 15% 85%, #fef08a55 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 85% 75%, #fda4af44 0%, transparent 55%),
+        var(--cream);
+    }
+
+    /* big decorative flowers behind text */
+    .hero-deco {
+      position: absolute; font-size: 12rem; opacity: 0.06; pointer-events: none;
+      animation: slowSpin 30s linear infinite;
+    }
+    .hero-deco.left  { left: -3rem; top: 10%; }
+    .hero-deco.right { right: -3rem; bottom: 10%; animation-direction: reverse; }
+    @keyframes slowSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .tag {
+      display: inline-block;
+      background: var(--rose); color: #fff;
+      font-size: 1.3rem; letter-spacing: 0.35em; text-transform: uppercase;
+      padding: 0.35em 1.4em; border-radius: 999px;
+      margin-bottom: 1.4rem; font-family: 'Dancing Script', cursive;
+      box-shadow: 0 4px 16px rgba(225,29,72,0.35);
+      opacity: 0; animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 0.3s;
+    }
+    @keyframes popIn { from{opacity:0;transform:scale(0.4)} to{opacity:1;transform:scale(1)} }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(3rem, 11vw, 7.5rem); color: var(--rose); line-height: 0.9;
+      text-shadow: 3px 3px 0 #fda4af55;
+      opacity: 0; animation: slideUp 1s cubic-bezier(0.34,1.56,0.64,1) forwards 0.55s;
+    }
+    .hero-name {
+      font-family: 'Dancing Script', cursive; font-weight: 700;
+      font-size: clamp(4.5rem, 17vw, 11rem); color: var(--dark); line-height: 1;
+      opacity: 0; animation: slideUp 1s cubic-bezier(0.34,1.56,0.64,1) forwards 0.8s;
+    }
+    .hero-emoji {
+      font-size: clamp(2.5rem,7vw,4.5rem); margin: 0.3rem 0; display: block;
+      opacity: 0; animation: slideUp 0.8s ease forwards 1.05s;
+    }
+    .hero-msg {
+      font-size: clamp(1.6rem,3vw,2.1rem); color: var(--text); margin-top: 0.5rem;
+      opacity: 0; animation: slideUp 0.8s ease forwards 1.25s;
+    }
+    .hero-msg strong { color: var(--rose); }
+
+    .balloons {
+      display: flex; justify-content: center; gap: 1rem;
+      margin-top: 2.2rem; font-size: 2.4rem;
+      opacity: 0; animation: slideUp 0.8s ease forwards 1.45s;
+    }
+    .b { display: inline-block; animation: bob 2.8s ease-in-out infinite; }
+    .b:nth-child(2){animation-delay:.35s}
+    .b:nth-child(3){animation-delay:.7s}
+    .b:nth-child(4){animation-delay:1.05s}
+    .b:nth-child(5){animation-delay:1.4s}
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-16px) rotate(5deg)} }
+
+    .down-arrow {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 1.8rem; color: var(--peach);
+      animation: bounce 1.8s ease-in-out infinite, slideUp 0.8s ease forwards 2s;
+      opacity: 0;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* =====================
+       ZIGZAG DIVIDER
+    ===================== */
+    .zigzag {
+      position: relative; z-index: 2; height: 28px; overflow: hidden;
+      background: transparent;
+    }
+    .zigzag svg { display: block; width: 100%; height: 100%; }
+
+    /* =====================
+       SECTION BASE
+    ===================== */
+    .section {
+      position: relative; z-index: 2; padding: 5rem 2rem;
+    }
+    .eyebrow {
+      text-align: center; font-size: 1.3rem; letter-spacing: 0.45em;
+      text-transform: uppercase; color: var(--pink); margin-bottom: 0.5rem;
+    }
+    .heading {
+      text-align: center; font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.8rem, 4.5vw, 3rem); color: var(--dark); margin-bottom: 0.4rem;
+    }
+    .flower-rule {
+      text-align: center; font-size: 1.5rem; letter-spacing: 10px;
+      color: var(--peach); margin: 0.6rem 0 3.5rem;
+    }
+
+    /* =====================
+       PHOTO WALL
+    ===================== */
+    .photos-bg {
+      background: linear-gradient(160deg, #fff8f2 0%, var(--soft) 100%);
+    }
+
+    .photo-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+      max-width: 920px; margin: 0 auto;
+    }
+
+    .pcard {
+      background: #fff;
+      padding: 10px 10px 40px;
+      box-shadow: 4px 6px 22px rgba(225,29,72,0.13);
+      border-radius: 2px;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+      cursor: pointer; position: relative;
+    }
+    .pcard-top:nth-child(1){ transform: rotate(-2.5deg); }
+    .pcard-top:nth-child(2){ transform: rotate(1.8deg);  }
+    .pcard-top:nth-child(3){ transform: rotate(-1.5deg); }
+    .pcard-top:nth-child(4){ transform: rotate(2deg);    }
+    .pcard-hero {
+      grid-column: 1 / -1;
+      transform: rotate(-0.4deg);
+      padding-bottom: 52px;
+    }
+    .pcard:hover { transform: rotate(0) scale(1.03) !important; z-index: 10; box-shadow: 10px 14px 40px rgba(225,29,72,0.22); }
+
+    .pcard img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+    }
+    .pcard-hero img { aspect-ratio: 3/4; max-height: 600px; }
+
+    .pcard-label {
+      position: absolute; bottom: 10px; left: 0; right: 0;
+      text-align: center; font-size: 1.4rem; color: #bbb;
+      font-family: 'Dancing Script', cursive;
+    }
+    .pcard-label-hero { font-size: 1.6rem; }
+
+    /* =====================
+       BIRTHDAY CARD / LETTER
+    ===================== */
+    .card-bg {
+      background: linear-gradient(135deg, #fef3c7 0%, var(--soft) 100%);
+    }
+
+    .birthday-card {
+      max-width: 680px; margin: 0 auto;
+      background: #fff; border-radius: 6px;
+      box-shadow: 6px 8px 40px rgba(225,29,72,0.12),
+                  -2px -2px 0 var(--peach);
+      overflow: hidden;
+    }
+
+    .card-top {
+      background: var(--rose); padding: 2rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .card-top::before {
+      content: '🌸🌷🌼🌺🌷🌸🌼🌺🌷🌸🌼🌺🌷🌸🌼🌺🌷🌸🌼🌺🌷🌸';
+      display: block; font-size: 1.5rem; letter-spacing: 4px;
+      white-space: nowrap; margin-bottom: 0.8rem;
+      animation: scrollRow 16s linear infinite;
+    }
+    @keyframes scrollRow { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .card-top h2 {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(2rem, 5vw, 3.5rem); color: #fff;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.12);
+    }
+    .card-top .sub { font-size: 1.8rem; color: rgba(255,255,255,0.8); margin-top: 0.3rem; }
+
+    .card-body { padding: 2.5rem 3rem; }
+    .card-greeting { font-size: 2.5rem; color: var(--rose); margin-bottom: 1.2rem; }
+    .card-text { font-size: 1.8rem; line-height: 2; color: var(--text); }
+    .card-text p + p { margin-top: 1em; }
+    .card-sign { text-align: right; margin-top: 1.8rem; font-size: 2rem; color: var(--rose); }
+    .card-sign strong { display: block; font-size: 2.1rem; }
+    .card-flowers { text-align: center; font-size: 1.9rem; letter-spacing: 8px; margin-top: 1.5rem; padding-bottom: 0.5rem; }
+
+    /* =====================
+       REASONS TICKER
+    ===================== */
+    .reasons-bg {
+      background: var(--rose); overflow: hidden; padding: 5rem 0;
+    }
+    .reasons-bg .eyebrow { color: rgba(255,255,255,0.7); }
+    .reasons-bg .heading { color: #fff; }
+    .reasons-bg .flower-rule { color: rgba(255,255,255,0.4); }
+
+    .ticker-track {
+      display: flex; gap: 1.4rem; padding: 0 1.4rem;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    .reason-pill {
+      background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 999px; padding: 0.8em 2em; white-space: nowrap;
+      display: flex; align-items: center; gap: 0.6em;
+      font-size: 1.7rem; color: #fff; flex-shrink: 0;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .reason-pill:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+
+    /* =====================
+       MUSIC
+    ===================== */
+    .music-bg {
+      background: linear-gradient(160deg, #fef9c3 0%, var(--soft) 60%, var(--lavender) 100%);
+    }
+
+    .music-shelf {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 1.6rem; max-width: 860px; margin: 0 auto;
+    }
+
+    .vinyl {
+      width: 220px; text-align: center;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      cursor: default;
+    }
+    .vinyl:hover { transform: translateY(-10px) rotate(-3deg); }
+
+    .vinyl-disc {
+      width: 180px; height: 180px; border-radius: 50%;
+      margin: 0 auto 12px;
+      background: conic-gradient(#1a1a1a 0deg, #333 20deg, #1a1a1a 40deg, #2a2a2a 60deg, #111 80deg, #333 100deg, #1a1a1a 120deg, #2a2a2a 140deg, #111 160deg, #333 180deg, #1a1a1a 200deg, #2a2a2a 220deg, #111 240deg, #333 260deg, #1a1a1a 280deg, #2a2a2a 300deg, #111 320deg, #333 340deg, #1a1a1a 360deg);
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      animation: spin 8s linear infinite paused;
+    }
+    .vinyl:hover .vinyl-disc { animation-play-state: running; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .vinyl-label {
+      position: absolute; inset: 22%; border-radius: 50%;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .vinyl-label img { width: 100%; height: 100%; object-fit: cover; }
+    .vinyl-label .label-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--rose), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .vinyl-hole {
+      position: absolute; inset: 47%; border-radius: 50%;
+      background: #fff; z-index: 2;
+    }
+
+    .vinyl-title { font-size: 1.7rem; font-weight: 700; color: var(--dark); }
+    .vinyl-sub   { font-size: 1.45rem; color: var(--pink); margin-top: 2px; }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      background: var(--dark); padding: 4rem 2rem;
+      text-align: center; position: relative; z-index: 2; overflow: hidden;
+    }
+    .footer-flowers {
+      font-size: 1.2rem; letter-spacing: 8px; color: rgba(253,164,175,0.35);
+      margin-bottom: 1.5rem; white-space: nowrap; overflow: hidden;
+    }
+    .footer-heart {
+      font-size: 3rem; display: block; margin-bottom: 0.5rem;
+      animation: hb 2s ease-in-out infinite;
+    }
+    @keyframes hb {
+      0%,100%{transform:scale(1)} 14%{transform:scale(1.35)} 28%{transform:scale(1)} 42%{transform:scale(1.2)} 56%{transform:scale(1)}
+    }
+    .footer-names {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 2.2rem; color: var(--peach); margin-bottom: 0.3rem;
+    }
+    .footer-forever { font-size: 1.7rem; color: rgba(253,164,175,0.45); }
+
+    /* =====================
+       RESPONSIVE
+    ===================== */
+    @media (max-width: 680px) {
+      .photo-wall { grid-template-columns: 1fr 1fr; }
+      .pcard-hero { grid-column: 1 / -1; }
+      .card-body { padding: 2rem 1.5rem; }
+      .music-shelf { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- ══ BUNTING ══ -->
+<div class="bunting" id="bunting"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-deco left">🌸</div>
+  <div class="hero-deco right">🌷</div>
+
+  <span class="tag">🎂 Feliz Cumpleaños 🎂</span>
+  <h1 class="hero-title">Happy Birthday</h1>
+  <div class="hero-name">Cristy</div>
+  <span class="hero-emoji">🎉🌸🎈</span>
+  <p class="hero-msg">Hecho con todo mi corazón — <strong>Diego</strong> 💕</p>
+  <div class="balloons">
+    <span class="b">🎈</span>
+    <span class="b">🌸</span>
+    <span class="b">🎂</span>
+    <span class="b">🌷</span>
+    <span class="b">🎈</span>
+  </div>
+  <span class="down-arrow">↓</span>
+</section>
+
+<!-- zigzag -->
+<div class="zigzag">
+  <svg viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="0,0 30,28 60,0 90,28 120,0 150,28 180,0 210,28 240,0 270,28 300,0 330,28 360,0 390,28 420,0 450,28 480,0 510,28 540,0 570,28 600,0 630,28 660,0 690,28 720,0 750,28 780,0 810,28 840,0 870,28 900,0 930,28 960,0 990,28 1020,0 1050,28 1080,0 1110,28 1140,0 1170,28 1200,0"
+      fill="none" stroke="#fda4af" stroke-width="3"/>
+  </svg>
+</div>
+
+<!-- ══ PHOTOS ══ -->
+<section class="section photos-bg">
+  <p class="eyebrow">✦ nuestros momentos ✦</p>
+  <h2 class="heading">Tú & Yo</h2>
+  <div class="flower-rule">🌸 · 🌷 · 🌸</div>
+
+  <div class="photo-wall">
+
+    <!-- top row: 4 polaroids -->
+    <div class="pcard pcard-top">
+      <img src="2.jpeg" alt="juntos" />
+      <div class="pcard-label">Me encantas♥</div>
+    </div>
+    <div class="pcard pcard-top">
+      <img src="4.jpeg" alt="mi favorita" />
+      <div class="pcard-label">Te quiero ♥</div>
+    </div>
+    <div class="pcard pcard-top">
+      <img src="5.jpeg" alt="para siempre" />
+      <div class="pcard-label">Eres Increible ♥</div>
+    </div>
+
+    <!-- hero: photo 3 spans full width -->
+    <div class="pcard pcard-hero">
+      <img src="1.jpeg" alt="siempre" />
+      <div class="pcard-label pcard-label-hero">La foto que me llevaria a la guerra</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- zigzag flipped -->
+<div class="zigzag" style="transform:scaleY(-1)">
+  <svg viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="0,0 30,28 60,0 90,28 120,0 150,28 180,0 210,28 240,0 270,28 300,0 330,28 360,0 390,28 420,0 450,28 480,0 510,28 540,0 570,28 600,0 630,28 660,0 690,28 720,0 750,28 780,0 810,28 840,0 870,28 900,0 930,28 960,0 990,28 1020,0 1050,28 1080,0 1110,28 1140,0 1170,28 1200,0"
+      fill="none" stroke="#fda4af" stroke-width="3"/>
+  </svg>
+</div>
+
+<!-- ══ BIRTHDAY CARD ══ -->
+<section class="section card-bg">
+  <p class="eyebrow">✦ desde el corazón ✦</p>
+  <h2 class="heading">Una carta de cumpleaños</h2>
+  <div class="flower-rule">🌷 · 💕 · 🌷</div>
+
+  <div class="birthday-card">
+    <div class="card-top">
+      <h2>Feliz Cumpleaños, Cristy</h2>
+      <p class="sub">🎂 hoy es tu día especial 🎂</p>
+    </div>
+    <div class="card-body">
+      <p class="card-greeting">Mi querida Cristy,</p>
+      <div class="card-text">
+        <!--
+          ✏️  EDIT YOUR LETTER HERE — replace this text with your own words!
+        -->
+        <p>
+          No soy bueno con las manualidades, pero sí soy bueno programando,
+          así que hice esto para ti, porque mereces algo especial en tu día.
+        </p>
+        <p>
+          Gracias por siempre estar conmigo, por hacerme reír, por apoyarme en todo, y por ser tú.
+          Te mereces lo mejor hoy y siempre, y espero que este año que viene te traiga mucha felicidad, amor, y éxito en todo lo que hagas.
+        </p>
+        <p>
+          Cuando tengo un mal dia, solo necesito una foto tuya para que todo mejore.
+          No puedo esperar para crear más recuerdos juntos.
+        </p>
+      </div>
+      <div class="card-sign">
+        Con todo mi amor,
+        <strong>Diego 🌹</strong>
+      </div>
+      <div class="card-flowers">🌷 🌷 🌷</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REASONS TICKER ══ -->
+<section class="section reasons-bg">
+  <p class="eyebrow">✦ por siempre ✦</p>
+  <h2 class="heading">Razones por las que te quiero</h2>
+  <div class="flower-rule">🌸 · 🌷 · 🌸</div>
+
+  <div style="overflow:hidden">
+    <div class="ticker-track" id="ticker">
+      <!--
+        ✏️ Edit each reason below! Add or remove .reason-pill divs as you like.
+        The JS below will duplicate them so the scroll loops seamlessly.
+      -->
+      <div class="reason-pill"> Iluminas cada lugar al que entras</div>
+      <div class="reason-pill"> Podría escucharte hablar por horas</div>
+      <div class="reason-pill"> Me alegras el día con solo existir</div>
+      <div class="reason-pill"> Tu voz es mi sonido favorito</div>
+      <div class="reason-pill"> Haces todo más especial</div>
+      <div class="reason-pill"> Eres la persona mas linda</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MUSIC ══ -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-flowers">🌸 🌷 🌼 🌺 🌷 🌸 🌼 🌺 🌷 🌸 🌼 🌺 🌷 🌸 🌼 🌺</div>
+  <span class="footer-heart">🌸</span>
+  <p class="footer-names">Diego &amp; Cristy</p>
+  <p class="footer-forever">siempre y para siempre 💕</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+/* ── BUNTING ── */
+const bColors = ['#f472b6','#fde68a','#86efac','#fda4af','#c084fc','#fb923c','#a5f3fc','#fff'];
+const bunt = document.getElementById('bunting');
+for (let i = 0; i < 36; i++) {
+  const f = document.createElement('div');
+  f.className = 'bunting-flag';
+  f.style.background = bColors[i % bColors.length];
+  f.style.animationDelay = (i * 0.08) + 's';
+  bunt.appendChild(f);
+}
+
+/* ── PETALS ── */
+const petalList = ['🌸','🌷','🌼','🌺','💐','🌹','✿'];
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.textContent = petalList[Math.floor(Math.random() * petalList.length)];
+  el.style.left = (Math.random() * 100) + 'vw';
+  el.style.fontSize = (0.9 + Math.random() * 1.1) + 'rem';
+  const dur = 9 + Math.random() * 10;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay = (Math.random() * dur) + 's';
+  document.body.appendChild(el);
+}
+
+/* ── TICKER LOOP ── */
+const ticker = document.getElementById('ticker');
+ticker.innerHTML += ticker.innerHTML; // duplicate for seamless loop
+
+/* ── CONFETTI ── */
+(function() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  resize(); addEventListener('resize', resize);
+
+  const COLS = ['#f472b6','#fde68a','#86efac','#fda4af','#c084fc','#e11d48','#fb923c','#a5f3fc'];
+  let pieces = [];
+
+  function burst(n) {
+    for (let i = 0; i < n; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height * 0.6,
+        w: 5 + Math.random() * 9, h: 9 + Math.random() * 10,
+        color: COLS[i % COLS.length],
+        vy: 1.5 + Math.random() * 3,
+        vx: (Math.random() - 0.5) * 2,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 7,
+        life: 1, fade: 0.003 + Math.random() * 0.005,
+        shape: Math.random() > 0.5 ? 'rect' : 'circle'
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces = pieces.filter(p => p.life > 0 && p.y < canvas.height + 20);
+    for (const p of pieces) {
+      p.x += p.vx; p.y += p.vy; p.angle += p.spin; p.life -= p.fade;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle * Math.PI / 180);
+      if (p.shape === 'circle') {
+        ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  burst(180); draw();
+  setTimeout(() => burst(130), 1200);
+  setTimeout(() => burst(100), 2600);
+})();
+</script>
+</body>
+</html>
